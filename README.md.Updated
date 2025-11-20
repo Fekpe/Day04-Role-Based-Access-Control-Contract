@@ -1,0 +1,106 @@
+# AccessRegistry
+
+A lightweight, gas-efficient role-based access control system built in Solidity.
+
+This contract enables assigning and querying roles such as Admin, Moderator, and User — using optimized storage, custom errors, and clean NatSpec documentation.
+
+
+📄 Contract
+
+AccessRegistry.sol (located in src/)
+
+🎯 Key Features
+
+Assign roles using enum (User, Admin, Moderator)
+
+Store roles efficiently using mapping(address → Role)
+
+Use immutable owner to reduce storage costs
+
+Custom errors instead of require strings (gas optimized)
+
+Secure access control using onlyOwner and onlyRole modifiers
+
+Includes events for off-chain tracking (RoleAssigned)
+
+
+📦 Important Types
+enum Role {
+    None,
+    User,
+    Admin,
+    Moderator
+}
+
+
+🔧 Functions (Public API)
+Function                                Description
+setRole(address account, Role role)	    Assigns a role to a user. Owner only.
+getUserRole(address account)	        Returns the current role of a user. View-only.
+
+
+📢 Events
+event RoleAssigned(address indexed account, Role indexed role);
+
+
+🚫 Custom Errors
+Error	                            Meaning
+Unauthorized(address account)	    Caller doesn't have required permissions
+InvalidRole()	                    Passed role is not valid
+ZeroAddress()	                    Operation attempted on address(0)
+
+
+🗂️ Modifiers
+Modifier	                        Restriction
+onlyOwner	                        Only contract deployer can call
+onlyRole(Role.Admin)	            Only users with specified role can call
+
+
+🏗️ Quick Usage (Foundry)
+forge build
+forge test
+
+
+Deploy using Remix, Foundry scripts, or Hardhat.
+
+
+🛠️ Sample Usage
+// Set account as Moderator (Owner only)
+setRole(0x123..., Role.Moderator);
+
+
+// Fetch role
+Role userRole = getUserRole(0x123...);
+
+
+⚠️ Notes
+
+No role revocation or multi-role support (will be added on Day 5)
+
+Does not implement OpenZeppelin's AccessControl for gas optimization
+
+Portable and minimal — ideal for small dApps, DAO tools, or private registries
+
+Events are indexed for easy off-chain indexing (TheGraph, Dune, etc.)
+
+
+📚 Foundry Reference
+
+Foundry is a fast Ethereum development toolkit.
+
+Command	Description
+forge build	Compile contracts
+forge test	Run tests
+forge fmt	Format code
+forge snapshot	Gas report
+anvil	Local blockchain
+forge script	Deploy using scripts
+
+📖 Docs: https://book.getfoundry.sh/
+
+
+👤 Author
+
+Fekpe
+30 Days of Solidity – Day 4 Challenge
+Follow the journey on X: @FavEkpe
